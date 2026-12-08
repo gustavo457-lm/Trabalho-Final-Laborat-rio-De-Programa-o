@@ -7,7 +7,6 @@ class EscalaCinza:
     def aplicar(self, img):
         return img.convert("L")
 
-
 class PretoEBranco:
     nome = "Preto e Branco"
     sufixo = "pb"
@@ -64,3 +63,4 @@ class ModoBlurred:
 
     def aplicar(self, img):
         return img.filter(ImageFilter.GaussianBlur(radius=4))
+

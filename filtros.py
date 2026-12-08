@@ -64,5 +64,3 @@ class ModoBlurred:
 
     def aplicar(self, img):
         return img.filter(ImageFilter.GaussianBlur(radius=4))
-
-

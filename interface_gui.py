@@ -64,5 +64,5 @@ class InterfaceGUI:
 
 if __name__ == '__main__':
     gui = InterfaceGUI()
-    #gui.atualizar_preview_imagem()
+    gui.atualizar_preview_imagem()
     gui.execucao()

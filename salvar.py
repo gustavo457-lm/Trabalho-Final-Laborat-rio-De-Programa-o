@@ -1,5 +1,6 @@
 from PIL import Image
 from tkinter import messagebox
+from tkinter import messagebox
 from pathlib import Path
 
 class salvar:
@@ -16,6 +17,8 @@ class salvar:
     def salvar(self,imagem: Image.Image,nome_arquivo: str) -> Path | None:
         caminho_final = self.diretorio_final / nome_arquivo
         if caminho_final.exists():
+            if not self._confirmar_sobrescrita(caminho_final):
+                return None
             if not self._confirmar_sobrescrita(caminho_final):
                 return None
         imagem.save(caminho_final)

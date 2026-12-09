@@ -1,9 +1,10 @@
 import tkinter as tk
 from PIL import ImageTk, ImageOps
+from salvar import SalvarImagem
 from imagem import Imagem
 from logica_programa import LogicaPrograma
 from submenus_gui import GerenciadorSubmenus
-from filtros import EscalaCinza, PretoEBranco, FiltroCartoon, FotoNegativa, ModoContorno, ModoBlurred
+from filtrp import EscalaCinza, PretoEBranco, FiltroCartoon, FotoNegativa, ModoContorno, ModoBlurred
 
 class InterfaceGUI:
     def __init__(self):
@@ -14,7 +15,7 @@ class InterfaceGUI:
         self.executor = LogicaPrograma()
         self.imagem_selecionada = Imagem('lanternaVerde.jpg') #Temporario, apenas para teste
         self.historico = []  # Vai guardar tuplas: (texto_exibido, copia_da_imagem)
-
+        
         self.frame_botoes = tk.Frame(self.janela, bg="#565d64", height=60)
         self.frame_imagem = tk.Frame(self.janela, bg="#ccd4db", height=460)
         self.frame_filtros = tk.Frame(self.janela, bg="#565d64", height=80)
@@ -49,7 +50,8 @@ class InterfaceGUI:
 
         b4 = tk.Button(self.frame_botoes, text="Salvar")
         b4.pack(side='left', padx=5, pady=10, expand=True, fill='both')
-        b4.config(command=lambda: self.gerenciador_submenus.salvar(b4))
+        b4.config(command=lambda: self.gerenciador_submenus.salvar(b4,self.imagem_selecionada.img))
+
 
     def filtros_init(self):
         tk.Label(self.frame_filtros, text="Filtros Disponíveis", fg="black", font=("Arial", 10)).pack(side='top', pady=5)

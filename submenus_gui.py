@@ -1,9 +1,12 @@
 import os
+from pathlib import Path
 import shutil
 import tkinter as tk
+from tkinter import messagebox
 from PIL import ImageTk, ImageOps
 from tkinter import filedialog
 from download import Download
+from salvar import SalvarImagem
 from imagem import Imagem
 
 class GerenciadorSubmenus:
@@ -25,10 +28,10 @@ class GerenciadorSubmenus:
         subjanela = MostrarAnteriores(self.janela_principal, historico, ao_selecionar).janela
         subjanela.bind('<Destroy>', lambda event: botao.config(state='normal'))
 
-    def salvar(self, botao: tk.Button):
+    def salvar(self, botao: tk.Button, imagem):
         botao.config(state='disabled')
-        subjanela = Salvar(self.janela_principal).janela
-        subjanela.bind('<Destroy>', lambda event: botao.config(state='normal'))
+        subjanela = Salvar(self.janela_principal,imagem).janela
+        subjanela.bind('<Destroy>',lambda event: botao.config(state='normal')if event.widget == subjanela else None)
 
 class AdicionarImagem:
     def __init__(self, janela: tk.Tk):
@@ -219,7 +222,38 @@ class MostrarAnteriores:
         self.janela.destroy()
 
 class Salvar:
-    def __init__(self, janela: tk.Tk):
+    def __init__(self, janela: tk.Tk, imagem):
         self.janela = tk.Toplevel(janela)
         self.janela.title("Salvar edição")
-        self.janela.geometry('300x400')
+        self.janela.geometry('300x200')
+        self.imagem = imagem
+        self.salvador = SalvarImagem()
+
+        tk.Label(
+            self.janela,
+            text="Digite o nome da imagem:"
+        ).pack(pady=15)
+        self.entrada_nome = tk.Entry(self.janela)
+        self.entrada_nome.pack(padx=20, fill="x")
+        tk.Button(
+            self.janela,
+            text="Salvar",
+            command=self.confirmar_salvamento
+        ).pack(pady=20)
+    def confirmar_salvamento(self):
+        nome = self.entrada_nome.get().strip()
+        if not nome:
+            tk.messagebox.showwarning(
+                "Aviso",
+                "Digite um nome para a imagem."
+            )
+            return
+        if not nome.lower().endswith((".jpg", ".jpeg", ".png")):
+            nome += ".png"
+        caminho = self.salvador.salvar(self.imagem, nome)
+        if caminho:
+            tk.messagebox.showinfo(
+                "Sucesso",
+                f"Imagem salva em:\n{caminho}"
+            )
+            self.janela.destroy()

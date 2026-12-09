@@ -3,6 +3,11 @@ from urllib.parse import urlparse
 import requests
 
 
+import os
+from urllib.parse import urlparse
+import requests
+
+
 class Download:
 
   # recebe nome da pasta que será salva as imagens
@@ -13,14 +18,24 @@ class Download:
   def baixar(self, url: str) -> str:
     url = url.strip()
     headers = {"User-Agent": "Mozilla/5.0"}
-    resposta = requests.get(url, headers=headers, timeout=15)
 
-    nome_arquivo = os.path.basename(urlparse(url).path)
+    try:
+      resposta = requests.get(url, headers=headers, timeout=15)
+      resposta.raise_for_status()
 
-    os.makedirs(self.diretorio_destino, exist_ok=True)
-    caminho_final = os.path.join(self.diretorio_destino, nome_arquivo)
+      nome_arquivo = os.path.basename(urlparse(url).path)
 
-    with open(caminho_final, "wb") as arquivo:
-      arquivo.write(resposta.content)
+      os.makedirs(self.diretorio_destino, exist_ok=True)
+      caminho_final = os.path.join(self.diretorio_destino, nome_arquivo)
+
+      with open(caminho_final, "wb") as arquivo:
+        arquivo.write(resposta.content)
+
+    except requests.exceptions.RequestException as e:
+      print(f"Erro na requisição: {e}")
+      return ""
+    except OSError as e:
+      print(f"Erro ao salvar o arquivo: {e}")
+      return ""
 
     return caminho_final  # <-- Necessário para devolver o caminho salvo

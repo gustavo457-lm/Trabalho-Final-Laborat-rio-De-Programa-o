@@ -3,11 +3,6 @@ from urllib.parse import urlparse
 import requests
 
 
-import os
-from urllib.parse import urlparse
-import requests
-
-
 class Download:
 
   # recebe nome da pasta que será salva as imagens

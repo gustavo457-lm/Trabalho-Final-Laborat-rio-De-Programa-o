@@ -2,7 +2,6 @@ import os
 import tkinter as tk
 from PIL import ImageTk, ImageOps
 from imagem import Imagem
-from logica_programa import LogicaPrograma
 from submenus_gui import GerenciadorSubmenus
 from filtros import EscalaCinza, PretoEBranco, FiltroCartoon, FotoNegativa, ModoContorno, ModoBlurred
 
@@ -13,7 +12,6 @@ class InterfaceGUI:
         self.janela.title("Manipulador de Imagens")
         self.janela.geometry("800x600")
         self.gerenciador_submenus = GerenciadorSubmenus(self.janela)
-        self.executor = LogicaPrograma()
         self.imagem_selecionada = None
         self.nome_imagem_atual = ""
         self.historico = []  # Vai guardar tuplas: (texto_exibido, copia_da_imagem)

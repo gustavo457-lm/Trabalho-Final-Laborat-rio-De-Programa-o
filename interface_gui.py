@@ -4,7 +4,7 @@ from salvar import SalvarImagem
 from imagem import Imagem
 from logica_programa import LogicaPrograma
 from submenus_gui import GerenciadorSubmenus
-from filtrp import EscalaCinza, PretoEBranco, FiltroCartoon, FotoNegativa, ModoContorno, ModoBlurred
+from filtros import EscalaCinza, PretoEBranco, FiltroCartoon, FotoNegativa, ModoContorno, ModoBlurred
 
 class InterfaceGUI:
     def __init__(self):
